@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중3 수학 | 삼각비 특수각 10문제 마스터 퀴즈</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX 수식 렌더링 라이브러리 CDN 추가 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+        }
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.9em;
+            padding: 0 4px;
+        }
+        .fraction-top {
+            border-bottom: 2px solid currentColor;
+            padding: 0 2px;
+            line-height: 1.1;
+        }
+        .fraction-bottom {
+            padding: 0 2px;
+            line-height: 1.1;
+        }
+        .custom-card {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between">
+
+    <!-- 상단 헤더 -->
+    <header class="bg-indigo-600 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-500/50 p-2 rounded-xl text-amber-300">
+                    <i class="fa-solid fa-calculator text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base md:text-lg leading-tight">삼각비 특수각 마스터 퀴즈</h1>
+                    <p class="text-xs text-indigo-200">중학교 3학년 수학 | 10문항 도전하기</p>
+                </div>
+            </div>
+
+            <!-- 우측 암기표 보기 & 음향 설정 -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleTableModal()" class="px-3 py-1.5 bg-indigo-500 hover:bg-indigo-400 active:bg-indigo-700 text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-table"></i>
+                    <span class="hidden sm:inline">특수각 표</span>
+                </button>
+                <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 bg-indigo-500 hover:bg-indigo-400 text-amber-300 rounded-lg text-sm transition-all" title="소리 켜기/끄기">
+                    <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="max-w-3xl mx-auto px-4 py-6 w-full flex-1 flex flex-col justify-center">
+
+        <!-- [1] 시작 화면 -->
+        <div id="startScreen" class="bg-white rounded-3xl p-6 md:p-8 custom-card border border-slate-200/80 text-center fade-in">
+            <div class="w-20 h-20 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-5 text-3xl shadow-inner">
+                <i class="fa-solid fa-shapes"></i>
+            </div>
+            <span class="inline-block px-3 py-1 bg-indigo-50 text-indigo-600 font-bold text-xs rounded-full border border-indigo-100 mb-3">
+                중3 삼각비 핵심 진단
+            </span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-3">
+                삼각비 특수각 10문항 퀴즈
+            </h2>
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-md mx-auto mb-6">
+                $30^\circ, 45^\circ, 60^\circ$의 특수각 삼각비 값을 완벽히 익혔는지 확인해보세요!<br>
+                문제를 풀며 자세한 해설도 바로 확인할 수 있습니다.
+            </p>
+
+            <div class="grid grid-cols-3 gap-3 max-w-sm mx-auto mb-8 text-center">
+                <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500 font-medium">총 문항 수</div>
+                    <div class="text-lg font-black text-indigo-600 mt-0.5">10 문제</div>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500 font-medium">문제 유형</div>
+                    <div class="text-lg font-black text-indigo-600 mt-0.5">4지 선다</div>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500 font-medium">목표 점수</div>
+                    <div class="text-lg font-black text-amber-500 mt-0.5">100 점</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-extrabold text-lg rounded-2xl shadow-lg shadow-indigo-200 transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> 퀴즈 시작하기
+                </button>
+                <button onclick="toggleTableModal()" class="w-full sm:w-auto px-6 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-book-open text-indigo-500"></i> 특수각 표 먼저보기
+                </button>
+            </div>
+        </div>
+
+        <!-- [2] 퀴즈 진행 화면 -->
+        <div id="quizScreen" class="hidden flex-col gap-5">
+            <!-- 상단 현황판 및 프로그레스 바 -->
+            <div class="bg-white rounded-2xl p-4 custom-card border border-slate-200/80 flex flex-col gap-3">
+                <div class="flex justify-between items-center text-sm font-bold">
+                    <div class="flex items-center gap-2 text-indigo-700">
+                        <span class="px-2.5 py-1 bg-indigo-50 border border-indigo-200 rounded-lg text-xs">
+                            문제 <span id="currentQNum">1</span> / 10
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs sm:text-sm">
+                        <span class="text-slate-600 flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400"></i> 점수: <strong id="scoreText" class="text-slate-900 text-base">0</strong>점
+                        </span>
+                        <span class="text-slate-600 flex items-center gap-1">
+                            <i class="fa-solid fa-fire text-orange-500"></i> 연속: <strong id="streakText" class="text-orange-500 text-base">0</strong>회
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 프로그레스 바 -->
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progressBar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- 문제 및 보기 카드 -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 custom-card border border-slate-200/80 fade-in">
+                <!-- 문제 지문 -->
+                <div class="mb-6">
+                    <div id="qBadge" class="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-black rounded-lg mb-3">
+                        Q1. 기본 개념
+                    </div>
+                    <h3 id="questionText" class="text-lg md:text-xl font-bold text-slate-900 leading-snug">
+                        문제를 불러오는 중입니다...
+                    </h3>
+                </div>
+
+                <!-- 4지선다 보기 버튼 -->
+                <div id="optionsGrid" class="grid grid-cols-1 gap-3 mb-6">
+                    <!-- JS에서 동적 생성 -->
+                </div>
+
+                <!-- 피드백 & 해설 박스 -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-5 border transition-all fade-in mb-4">
+                    <div id="feedbackHeader" class="font-extrabold text-base mb-1 flex items-center gap-2">
+                        <!-- 정답/오답 메세지 -->
+                    </div>
+                    <div id="feedbackExplanation" class="text-sm leading-relaxed text-slate-700">
+                        <!-- 해설 -->
+                    </div>
+                </div>
+
+                <!-- 다음 문제 진행 버튼 -->
+                <button id="nextBtn" onclick="nextQuestion()" class="hidden w-full py-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-extrabold text-base rounded-2xl shadow-md transition-all flex items-center justify-center gap-2">
+                    <span id="nextBtnText">다음 문제 풀기</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- [3] 결과 화면 -->
+        <div id="resultScreen" class="hidden bg-white rounded-3xl p-6 md:p-8 custom-card border border-slate-200/80 text-center fade-in">
+            <div id="resultIconBox" class="w-20 h-20 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <h2 id="resultTitle" class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-1">
+                퀴즈를 완수했습니다!
+            </h2>
+            <p id="resultSubtitle" class="text-slate-500 text-sm mb-6">
+                수고하셨습니다. 삼각비 실력을 확인해보세요!
+            </p>
+
+            <!-- 점수 요약 카운터 -->
+            <div class="bg-indigo-50 rounded-2xl p-6 border border-indigo-100 mb-6 max-w-md mx-auto">
+                <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">최종 성적</div>
+                <div class="text-4xl md:text-5xl font-black text-indigo-900 mb-2">
+                    <span id="finalScore">0</span> <span class="text-xl font-bold text-indigo-500">/ 100점</span>
+                </div>
+                <div id="resultBadge" class="inline-block px-4 py-1.5 bg-indigo-600 text-white font-bold text-xs rounded-full">
+                    평가 분석 중...
+                </div>
+            </div>
+
+            <!-- 세부 통계 -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto mb-8 text-center text-xs">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="text-slate-500">맞힌 문항</div>
+                    <div class="text-base font-extrabold text-emerald-600 mt-1"><span id="correctCount">0</span> / 10</div>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="text-slate-500">최대 연속 정답</div>
+                    <div class="text-base font-extrabold text-orange-500 mt-1"><span id="maxStreak">0</span> 회</div>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 col-span-2 sm:col-span-1">
+                    <div class="text-slate-500">정답률</div>
+                    <div class="text-base font-extrabold text-indigo-600 mt-1"><span id="accuracyRate">0</span>%</div>
+                </div>
+            </div>
+
+            <!-- 오답 복습 및 제어 버튼 -->
+            <div class="flex flex-col gap-3 max-w-md mx-auto">
+                <button onclick="toggleReviewList()" class="w-full py-3.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-bold rounded-xl text-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-list-check text-indigo-600"></i> 전체 10문제 해설 & 답안 다시보기
+                </button>
+                <button onclick="restartQuiz()" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-extrabold text-base rounded-xl shadow-lg shadow-indigo-200 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> 다시 풀어보기
+                </button>
+            </div>
+
+            <!-- 전체 해설 목록 (토글형) -->
+            <div id="reviewContainer" class="hidden mt-8 text-left border-t border-slate-200 pt-6">
+                <h4 class="font-extrabold text-slate-900 text-lg mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-indigo-600"></i> 전 문항 복습 및 해설
+                </h4>
+                <div id="reviewList" class="space-y-4">
+                    <!-- 동적 생성 -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- [4] 특수각 암기표 모달 -->
+    <div id="tableModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 fade-in relative">
+            <button onclick="toggleTableModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-slate-100">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="flex items-center gap-2 text-indigo-600 font-extrabold text-lg mb-1">
+                <i class="fa-solid fa-table-cells"></i> 특수각 삼각비 한눈에 보기
+            </div>
+            <p class="text-xs text-slate-500 mb-4">시험에 꼭 나오는 $30^\circ, 45^\circ, 60^\circ$ 삼각비 값 암기표입니다.</p>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 mb-4">
+                <table class="w-full text-center border-collapse text-sm">
+                    <thead class="bg-indigo-600 text-white font-bold">
+                        <tr>
+                            <th class="p-2.5 border-r border-indigo-500">삼각비</th>
+                            <th class="p-2.5 border-r border-indigo-500">30°</th>
+                            <th class="p-2.5 border-r border-indigo-500">45°</th>
+                            <th class="p-2.5">60°</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 font-semibold text-slate-700 bg-white">
+                        <tr>
+                            <td class="bg-indigo-50/50 font-bold border-r border-slate-200 text-indigo-900">sin</td>
+                            <td class="border-r border-slate-200">1/2</td>
+                            <td class="border-r border-slate-200">√2/2</td>
+                            <td>√3/2</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-indigo-50/50 font-bold border-r border-slate-200 text-indigo-900">cos</td>
+                            <td class="border-r border-slate-200">√3/2</td>
+                            <td class="border-r border-slate-200">√2/2</td>
+                            <td>1/2</td>
+                        </tr>
+                        <tr>
+                            <td class="bg-indigo-50/50 font-bold border-r border-slate-200 text-indigo-900">tan</td>
+                            <td class="border-r border-slate-200">√3/3</td>
+                            <td class="border-r border-slate-200">1</td>
+                            <td>√3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
+                <div>💡 <strong>암기 팁:</strong> $\sin 30^\circ, 45^\circ, 60^\circ$는 분자가 $\sqrt{1}, \sqrt{2}, \sqrt{3}$으로 커집니다!</div>
+                <div>💡 $\cos$은 반대로 커지고, $\tan$는 $\frac{\sqrt{3}}{3} \to 1 \to \sqrt{3}$으로 커져요!</div>
+            </div>
+
+            <button onclick="toggleTableModal()" class="w-full mt-4 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-all">
+                닫기
+            </button>
+        </div>
+    </div>
+
+    <!-- 하단 카피라이트 -->
+    <footer class="text-center py-4 text-xs text-slate-400">
+        중학교 3학년 수학 | 삼각비 특수각 단계별 퀴즈
+    </footer>
+
+    <script>
+        // 전역 상태 변수 선언
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let currentStreak = 0;
+        let maxStreak = 0;
+        let userAnswers = [];
+        let isSoundOn = true;
+
+        // Web Audio API 기반 효과음 재생 (외부 파일 없이 작동)
+        function playAudio(type) {
+            if (!isSoundOn) return;
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                const now = ctx.currentTime;
+                if (type === 'correct') {
+                    // 정답 화음 (C5 -> E5 -> G5)
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    // 오답 음 (A3 -> G3)
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(196, now + 0.12);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'finish') {
+                    // 축하 팡파르 (C5 -> E5 -> G5 -> C6)
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.12);
+                    osc.frequency.setValueAtTime(783.99, now + 0.24);
+                    osc.frequency.setValueAtTime(1046.50, now + 0.36);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                }
+            } catch (e) {
+                console.log("Audio play deferred or unsupported");
+            }
+        }
+
+        // 음향 켜기/끄기 토글
+        function toggleSound() {
+            isSoundOn = !isSoundOn;
+            const icon = document.getElementById('soundIcon');
+            if (isSoundOn) {
+                icon.className = 'fa-solid fa-volume-high';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+            }
+        }
+
+        // 10문제 고정 문제 은행 (KaTeX 수식 완벽 반영)
+        const questionsData = [
+            {
+                id: 1,
+                category: "기본 개념",
+                question: "<b>$\\sin 30^\\circ$</b>의 값으로 알맞은 것은?",
+                options: ["$\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$1$"],
+                answer: 0, // "1/2"
+                explanation: "$\\sin 30^\\circ = \\frac{1}{2}$ 입니다. (직각삼각형에서 $30^\\circ$ 대변과 빗변의 길의 비는 $1:2$)"
+            },
+            {
+                id: 2,
+                category: "기본 개념",
+                question: "<b>$\\cos 45^\\circ$</b>의 값으로 알맞은 것은?",
+                options: ["$\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$\\sqrt{3}$"],
+                answer: 1, // "√2/2"
+                explanation: "$\\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$ 입니다. ($45^\\circ$ 직각이등변삼각형에서 밑변/빗변)"
+            },
+            {
+                id: 3,
+                category: "기본 개념",
+                question: "<b>$\\tan 60^\\circ$</b>의 값으로 알맞은 것은?",
+                options: ["$\\frac{\\sqrt{3}}{3}$", "$1$", "$\\sqrt{3}$", "$2$"],
+                answer: 2, // "√3"
+                explanation: "$\\tan 60^\\circ = \\sqrt{3}$ 입니다."
+            },
+            {
+                id: 4,
+                category: "대소 비교",
+                question: "다음 삼각비 중 <b>값이 가장 큰 것</b>은 무엇일까요?",
+                options: ["$\\sin 30^\\circ$", "$\\cos 60^\\circ$", "$\\tan 45^\\circ$", "$\\sin 45^\\circ$"],
+                answer: 2, // "tan 45°"
+                explanation: "$\\sin 30^\\circ = 0.5$, $\\cos 60^\\circ = 0.5$, $\\tan 45^\\circ = 1$, $\\sin 45^\\circ \\approx 0.707$ 이므로 $\\tan 45^\\circ$가 $1$로 가장 큽니다."
+            },
+            {
+                id: 5,
+                category: "표 빈칸 채우기",
+                question: "다음 삼각비 표의 빈칸 <b>[ A ]</b>에 들어갈 값은?<br><div class='mt-2 p-2 bg-slate-50 border rounded-xl text-center text-xs'><table class='w-full border-collapse'><tr class='bg-indigo-100 font-bold text-indigo-900'><th>각도</th><th>30°</th><th>45°</th></tr><tr><td class='font-bold border-r'>tan</td><td class='text-indigo-600 font-bold border-r'>[ A ]</td><td>1</td></tr></table></div>",
+                options: ["$\\frac{\\sqrt{3}}{3}$", "$\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$\\sqrt{3}$"],
+                answer: 0, // "√3/3"
+                explanation: "$\\tan 30^\\circ = \\frac{\\sqrt{3}}{3}$ 이므로 [ A ]에 들어갈 알맞은 값은 $\\frac{\\sqrt{3}}{3}$ 입니다."
+            },
+            {
+                id: 6,
+                category: "기본 개념",
+                question: "<b>$\\sin 60^\\circ$</b>의 값으로 알맞은 것은?",
+                options: ["$\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$1$"],
+                answer: 2, // "√3/2"
+                explanation: "$\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$ 입니다."
+            },
+            {
+                id: 7,
+                category: "기본 개념",
+                question: "<b>$\\tan 45^\\circ$</b>의 값으로 알맞은 것은?",
+                options: ["$\\frac{\\sqrt{3}}{3}$", "$1$", "$\\sqrt{3}$", "$\\frac{1}{2}$"],
+                answer: 1, // "1"
+                explanation: "$\\tan 45^\\circ = 1$ 입니다. ($45^\\circ$ 직각이등변삼각형에서는 밑변과 높이의 길이가 같습니다.)"
+            },
+            {
+                id: 8,
+                category: "혼합 계산",
+                question: "다음 계산 결과를 구하시오.<br><span class='text-indigo-600 font-extrabold text-lg'>$\\sin 30^\\circ + \\cos 60^\\circ \\times \\tan 45^\\circ$</span>",
+                options: ["$0$", "$\\frac{1}{2}$", "$1$", "$\\frac{\\sqrt{3}}{2}$"],
+                answer: 2, // "1"
+                explanation: "$\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 60^\\circ = \\frac{1}{2}$, $\\tan 45^\\circ = 1$ 입니다.<br>따라서 $\\frac{1}{2} + \\left(\\frac{1}{2} \\times 1\\right) = \\frac{1}{2} + \\frac{1}{2} = 1$ 입니다."
+            },
+            {
+                id: 9,
+                category: "혼합 계산",
+                question: "다음 계산 결과를 구하시오.<br><span class='text-indigo-600 font-extrabold text-lg'>$\\sin 60^\\circ \\times \\tan 30^\\circ$</span>",
+                options: ["$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$1$", "$\\frac{\\sqrt{3}}{3}$"],
+                answer: 0, // "1/2"
+                explanation: "$\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, $\\tan 30^\\circ = \\frac{\\sqrt{3}}{3}$ 입니다.<br>따라서 $\\frac{\\sqrt{3}}{2} \\times \\frac{\\sqrt{3}}{3} = \\frac{3}{6} = \\frac{1}{2}$ 입니다."
+            },
+            {
+                id: 10,
+                category: "개념 확인",
+                question: "다음 중 삼각비의 값이 <b>올바르지 않은 것</b>은?",
+                options: [
+                    "$\\sin 30^\\circ = \\cos 60^\\circ$",
+                    "$\\sin 45^\\circ = \\cos 45^\\circ$",
+                    "$\\tan 45^\\circ = 1$",
+                    "$\\tan 30^\\circ = \\sqrt{3}$"
+                ],
+                answer: 3, // "tan 30° = √3" (틀림, tan 30°는 √3/3이고 √3은 tan 60°)
+                explanation: "$\\tan 30^\\circ = \\frac{\\sqrt{3}}{3}$ 입니다. $\\sqrt{3}$은 $\\tan 60^\\circ$의 값입니다."
+            }
+        ];
+
+        // KaTeX 수식 자동 변환 함수
+        function renderMath(targetElement) {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(targetElement || document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function toggleTableModal() {
+            const modal = document.getElementById('tableModal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                renderMath(modal);
+            }
+        }
+
+        // 퀴즈 시작
+        function startQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            currentStreak = 0;
+            maxStreak = 0;
+            userAnswers = [];
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('quizScreen').classList.add('flex');
+
+            renderQuestion();
+        }
+
+        // 문제 출력
+        function renderQuestion() {
+            const q = questionsData[currentQuestionIdx];
+
+            // 상단 진행 상태 업데이트
+            document.getElementById('currentQNum').innerText = currentQuestionIdx + 1;
+            document.getElementById('scoreText').innerText = score;
+            document.getElementById('streakText').innerText = currentStreak;
+
+            const progressPct = ((currentQuestionIdx + 1) / questionsData.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPct}%`;
+
+            // 문제 및 카테고리 태그
+            document.getElementById('qBadge').innerText = `Q${q.id}. ${q.category}`;
+            document.getElementById('questionText').innerHTML = q.question;
+
+            // 보기 목록 생성
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            const optionLabels = ['①', '②', '③', '④'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full p-4 bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 rounded-2xl font-bold text-slate-800 text-left transition-all duration-200 flex items-center justify-between group active:scale-[0.99]";
+                btn.onclick = () => selectOption(idx);
+                btn.innerHTML = `
+                    <span class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-600 flex items-center justify-center font-extrabold text-sm group-hover:border-indigo-500 group-hover:text-indigo-600">${optionLabels[idx]}</span>
+                        <span class="text-base">${opt}</span>
+                    </span>
+                    <i class="fa-regular fa-circle text-slate-300 text-lg group-hover:text-indigo-400"></i>
+                `;
+                grid.appendChild(btn);
+            });
+
+            // 피드백 박스 및 다음 버튼 초기화
+            document.getElementById('feedbackBox').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+
+            // 화면 수식 변환
+            renderMath(document.getElementById('quizScreen'));
+        }
+
+        // 답안 선택 처리
+        function selectOption(selectedIdx) {
+            const q = questionsData[currentQuestionIdx];
+            const isCorrect = (selectedIdx === q.answer);
+
+            // 사용자 기록 저장
+            userAnswers.push({
+                questionId: q.id,
+                selected: selectedIdx,
+                isCorrect: isCorrect
+            });
+
+            // 보기 버튼 상태 비활성화 및 정오답 스타일링
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.onclick = null; // 중복 클릭 방지
+
+                if (idx === q.answer) {
+                    btn.className = "w-full p-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl font-bold text-emerald-900 text-left flex items-center justify-between";
+                    btn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600 text-xl";
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = "w-full p-4 bg-rose-50 border-2 border-rose-400 rounded-2xl font-bold text-rose-900 text-left flex items-center justify-between";
+                    btn.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-500 text-xl";
+                } else {
+                    btn.className = "w-full p-4 bg-slate-50 border-2 border-slate-200 rounded-2xl font-semibold text-slate-400 text-left flex items-center justify-between opacity-50";
+                }
+            });
+
+            // 점수 및 연속 정답 계산
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackHeader = document.getElementById('feedbackHeader');
+            const feedbackExplanation = document.getElementById('feedbackExplanation');
+
+            if (isCorrect) {
+                playAudio('correct');
+                score += 10;
+                currentStreak++;
+                if (currentStreak > maxStreak) maxStreak = currentStreak;
+
+                feedbackBox.className = "block bg-emerald-50 border border-emerald-200 rounded-2xl p-5 fade-in mb-4";
+                feedbackHeader.className = "font-extrabold text-base mb-1 flex items-center gap-2 text-emerald-800";
+                feedbackHeader.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i> 정답입니다! 아주 잘했습니다!`;
+            } else {
+                playAudio('wrong');
+                currentStreak = 0;
+
+                feedbackBox.className = "block bg-rose-50 border border-rose-200 rounded-2xl p-5 fade-in mb-4";
+                feedbackHeader.className = "font-extrabold text-base mb-1 flex items-center gap-2 text-rose-800";
+                feedbackHeader.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i> 아쉽네요! 정답을 확인해보세요.`;
+            }
+
+            // 해설 출력
+            feedbackExplanation.innerHTML = `<strong>💡 교사의 해설:</strong><br>${q.explanation}`;
+            feedbackBox.classList.remove('hidden');
+
+            // 해설 박스 수식 변환
+            renderMath(feedbackBox);
+
+            // 점수 표시 업데이트
+            document.getElementById('scoreText').innerText = score;
+            document.getElementById('streakText').innerText = currentStreak;
+
+            // 다음 버튼 활성화
+            const nextBtn = document.getElementById('nextBtn');
+            const nextBtnText = document.getElementById('nextBtnText');
+            if (currentQuestionIdx === questionsData.length - 1) {
+                nextBtnText.innerText = "최종 결과 보기";
+            } else {
+                nextBtnText.innerText = "다음 문제 풀기";
+            }
+            nextBtn.classList.remove('hidden');
+        }
+
+        // 다음 문제 또는 결과 화면으로 이동
+        function nextQuestion() {
+            if (currentQuestionIdx < questionsData.length - 1) {
+                currentQuestionIdx++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // 최종 결과 화면 출력
+        function showResults() {
+            playAudio('finish');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('flex');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            const correctCount = userAnswers.filter(a => a.isCorrect).length;
+            const accuracy = Math.round((correctCount / questionsData.length) * 100);
+
+            document.getElementById('finalScore').innerText = score;
+            document.getElementById('correctCount').innerText = correctCount;
+            document.getElementById('maxStreak').innerText = maxStreak;
+            document.getElementById('accuracyRate').innerText = accuracy;
+
+            // 성적별 배지 및 아이콘 세팅
+            const iconBox = document.getElementById('resultIconBox');
+            const title = document.getElementById('resultTitle');
+            const subtitle = document.getElementById('resultSubtitle');
+            const badge = document.getElementById('resultBadge');
+
+            if (score === 100) {
+                iconBox.className = "w-20 h-20 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner";
+                iconBox.innerHTML = `<i class="fa-solid fa-crown text-amber-500"></i>`;
+                title.innerText = "완벽합니다! 삼각비 마스터! 🏆";
+                subtitle.innerText = "특수각 개념을 100% 완벽하게 구사하시네요!";
+                badge.className = "inline-block px-4 py-1.5 bg-amber-500 text-white font-bold text-xs rounded-full shadow-md";
+                badge.innerText = "🥇 삼각비 신의 영역";
+            } else if (score >= 80) {
+                iconBox.className = "w-20 h-20 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner";
+                iconBox.innerHTML = `<i class="fa-solid fa-award"></i>`;
+                title.innerText = "훌륭해요! 수학 영재 수준! ⭐";
+                subtitle.innerText = "기본 개념과 계산 능력이 매우 탄탄합니다.";
+                badge.className = "inline-block px-4 py-1.5 bg-indigo-600 text-white font-bold text-xs rounded-full shadow-md";
+                badge.innerText = "🥈 우수 실력자";
+            } else if (score >= 60) {
+                iconBox.className = "w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner";
+                iconBox.innerHTML = `<i class="fa-solid fa-thumbs-up"></i>`;
+                title.innerText = "좋은 시도입니다! 조금만 더! 👍";
+                subtitle.innerText = "헷갈렸던 특수각 삼각비를 표로 복습해보세요.";
+                badge.className = "inline-block px-4 py-1.5 bg-blue-600 text-white font-bold text-xs rounded-full shadow-md";
+                badge.innerText = "🥉 발전하는 학생";
+            } else {
+                iconBox.className = "w-20 h-20 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner";
+                iconBox.innerHTML = `<i class="fa-solid fa-book-open-reader"></i>`;
+                title.innerText = "복습이 조금 더 필요해요! 📖";
+                subtitle.innerText = "특수각 암기표를 살펴보고 다시 도전해보세요.";
+                badge.className = "inline-block px-4 py-1.5 bg-slate-600 text-white font-bold text-xs rounded-full shadow-md";
+                badge.innerText = "🌱 기초 다지기 필요";
+            }
+
+            renderReviewList();
+            renderMath(document.getElementById('resultScreen'));
+        }
+
+        // 전체 해설 목록 생성
+        function renderReviewList() {
+            const container = document.getElementById('reviewList');
+            container.innerHTML = '';
+
+            questionsData.forEach((q, idx) => {
+                const record = userAnswers[idx];
+                const isCorrect = record ? record.isCorrect : false;
+                const userSelectedOpt = record ? q.options[record.selected] : '미응답';
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-xs px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            ${isCorrect ? '✓ 정답' : '✗ 오답'} (Q${q.id})
+                        </span>
+                        <span class="text-xs text-slate-500 font-semibold">${q.category}</span>
+                    </div>
+                    <div class="font-bold text-slate-800 text-sm mb-2">${q.question}</div>
+                    <div class="text-xs space-y-1 mb-2">
+                        <div class="text-slate-600">선택한 답: <span class="font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-600'}">${userSelectedOpt}</span></div>
+                        <div class="text-slate-600">정답: <span class="font-bold text-emerald-700">${q.options[q.answer]}</span></div>
+                    </div>
+                    <div class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200/80 leading-relaxed">
+                        ${q.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            renderMath(container);
+        }
+
+        function toggleReviewList() {
+            const container = document.getElementById('reviewContainer');
+            container.classList.toggle('hidden');
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        // 페이지 로드 완료 시 기본 영역 수식 변환
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMath(document.body);
+        });
+    </script>
+</body>
+</html>
